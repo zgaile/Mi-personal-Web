@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f3ef">
+  <title>ReiMeowmori — Personal Organizer ni rei</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark"> Ꮢᛊᛨ </span><span>ReiMeowmori<small>MY PERSONAL REMINDER/NOTES</small></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="navigation">
+        <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-view="tasks"><span>☑</span> Tasks <b id="taskNavCount">0</b></button>
+        <button class="nav-item" data-view="notes"><span>▤</span> Notes</button>
+        <button class="nav-item" data-view="essentials"><span>♡</span> Essentials</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="quote-card"><span>‼️ A gentle reminder</span><p>Malayo pa pero malapit ka na rin naman, kaya mo yan! </p></div>
+        <p class="local-note">Your data is saved in this browser.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow" id="todayLabel">REI POGI SPACE</p><h1 id="pageTitle">Good day! Mr.Rei</h1></div>
+        <div class="top-actions"><button class="icon-button" id="notificationBtn" title="Enable reminders">♧</button><span class="avatar">D</span></div>
+      </header>
+
+      <section class="view active" id="overviewView">
+        <div class="welcome-card">
+          <div><span class="pill">HINDI MAHALAGA ANG MAGWAGI, ANG MAHALAGA IKAW AY NAKIBAHAGI!</span><h2 class="catchphrase">NEVER BACKDOWN,<br><em>NEVER WHAT??</em><br>NEVER GIVE-UPP!!!</h2><p>HAPART PERDDDDD!</p></div>
+          <div class="welcome-art" aria-hidden="true"><span>✧</span><div class="sun"></div><div class="hill hill-one"></div><div class="hill hill-two"></div></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon lilac">☑</span><p>Tasks to do</p><strong id="todoStat">0</strong><small>Things on your list</small></article>
+          <article class="stat-card"><span class="stat-icon peach">✓</span><p>Completed</p><strong id="doneStat">0</strong><small>Look at you go!</small></article>
+          <article class="stat-card"><span class="stat-icon mint">▤</span><p>Saved notes</p><strong id="notesStat">0</strong><small>Thoughts worth keeping</small></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Coming up</h2></div><button class="text-button" data-goto="tasks">View all tasks ↗</button></div>
+        <div class="panel upcoming-panel" id="upcomingList"><div class="empty-state">Nothing scheduled yet. Add a task to get started.</div></div>
+        <div class="section-heading essentials-heading"><div><p class="eyebrow">DON'T FORGET</p><h2>Your essentials</h2></div><button class="text-button" data-goto="essentials">See list ↗</button></div>
+        <div class="panel mini-essentials" id="overviewEssentials"><div class="empty-state">Add the little things you don't want to forget.</div></div>
+      </section>
+
+      <section class="view" id="tasksView">
+        <div class="section-intro"><div><p class="eyebrow">SANDALEEEE ISA ISA LANGG!!</p><h2>Your tasks</h2><p>Plan it, do it, check it off.</p></div><button class="primary-button" id="openTaskForm">＋ Add task</button></div>
+        <div class="filter-row"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="active">To do</button><button class="filter" data-filter="completed">Completed</button></div>
+        <form class="composer hidden" id="taskForm">
+          <div class="form-title"><strong>New task</strong><button type="button" class="close-button" data-close="taskForm">×</button></div>
+          <label>Task name<input id="taskTitle" maxlength="100" placeholder="e.g. Finish my assignment" required></label>
+          <div class="form-grid"><label>Due date<input id="taskDate" type="date"></label><label>Reminder time<input id="taskTime" type="time"></label></div>
+          <label>Priority<select id="taskPriority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></label>
+          <label>Details <textarea id="taskDetails" rows="2" placeholder="Optional details..."></textarea></label>
+          <button class="primary-button" type="submit">Save task</button>
+        </form>
+        <div class="task-list panel" id="taskList"><div class="empty-state">No tasks yet. Add one small thing to begin.</div></div>
+      </section>
+
+      <section class="view" id="notesView">
+        <div class="section-intro"><div><p class="eyebrow">THOUGHTS, IDEAS & PLANS</p><h2>Your notes</h2><p>A place to put everything you want to remember.</p></div><button class="primary-button" id="openNoteForm">＋ New note</button></div>
+        <form class="composer hidden" id="noteForm">
+          <div class="form-title"><strong id="noteFormTitle">Create a note</strong><button type="button" class="close-button" data-close="noteForm">×</button></div>
+          <label>Title<input id="noteTitle" maxlength="100" placeholder="Give your note a title" required></label>
+          <label>Note<textarea id="noteBody" rows="6" placeholder="Start writing..." required></textarea></label>
+          <div class="form-grid"><label>Category<select id="noteCategory"><option>Personal</option><option>School</option><option>Ideas</option><option>Work</option><option>Other</option></select></label><div class="form-end"><button class="primary-button" type="submit">Save note</button></div></div>
+        </form>
+        <div class="search-wrap"><span>⌕</span><input id="noteSearch" placeholder="Search your notes..."></div>
+        <div class="notes-grid" id="notesGrid"><div class="empty-state">No notes saved yet. Your ideas can live here.</div></div>
+      </section>
+
+      <section class="view" id="essentialsView">
+        <div class="section-intro"><div><p class="eyebrow">LISTAHAN NG MGA BAGAY NA DI KO NAMAN KAILANGAN PERO MASAYA AKO </p><h2>Essentials checklist</h2><p>Keep track of things you need to bring, buy, or remember.</p></div></div>
+        <form class="essential-form" id="essentialForm"><input id="essentialInput" maxlength="100" placeholder="Add an essential item..." required><select id="essentialCategory"><option>Daily</option><option>School</option><option>Buy</option><option>Personal</option></select><button class="primary-button" type="submit">Add item</button></form>
+        <div class="panel essential-panel"><div class="panel-heading"><strong>My checklist</strong><button class="text-button" id="clearChecked">Clear checked</button></div><div id="essentialList"><div class="empty-state">Your checklist is waiting for its first item.</div></div></div>
+      </section>
+
+      <footer>Made for your everyday little wins <span>✦</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
